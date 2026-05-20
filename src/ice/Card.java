@@ -6,49 +6,61 @@
 package ice;
 
 /**
- * A class that models playing card Objects. Cards have 
- * a value (note that Ace = 1, Jack -11, Queen =12, King = 13)
- * A suit (clubs, hearts, spades, diamonds).
- * There are 52 cards in a deck, no jokers.
- * This code is to be used in ICE1. When you create your own branch,
- * add your name as a modifier.
+ *
  * @author dancye
  * @modifier Ritesh Mandhan
  */
-public class Card {
+public class CardTrick{
+    
+    public static void main(String[] args)
+    {
+        Card[] magicHand = new Card[7];
+        
+        for (int i=0; i<magicHand.length; i++)
+        {
+            Card c = new Card();
 
-   private String suit; //clubs, spades, diamonds, hearts
-   private int value;//1-13
+            c.setValue((int)(Math.random() * 13) + 1);
 
-   public static final String [] SUITS = {"Hearts", "Diamonds", "Spades", "Clubs"};
-    /**
-     * @return the suit
-     */
-    public String getSuit() {
-        return suit;
+            c.setSuit(Card.SUITS[(int)(Math.random() * 4)]);
+
+            magicHand[i] = c;
+        }
+        
+        //insert code to ask the user for Card value and suit, create their card
+        java.util.Scanner input = new java.util.Scanner(System.in);
+
+        System.out.println("Enter card value (1-13): ");
+        int value = input.nextInt();
+
+        System.out.println("Enter suit (Hearts, Diamonds, Spades, Clubs): ");
+        String suit = input.next();
+
+        Card userCard = new Card();
+        userCard.setValue(value);
+        userCard.setSuit(suit);
+
+        // and search magicHand here
+        boolean found = false;
+
+        for(int i=0; i<magicHand.length; i++)
+        {
+            if(magicHand[i].getValue() == userCard.getValue() &&
+               magicHand[i].getSuit().equalsIgnoreCase(userCard.getSuit()))
+            {
+                found = true;
+            }
+        }
+
+        //Then report the result here
+        if(found)
+        {
+            System.out.println("Your card was found!");
+        }
+        else
+        {
+            System.out.println("Your card was NOT found!");
+        }
     }
-
-    /**
-     * @param suit the suit to set
-     */
-    public void setSuit(String suit) {
-        this.suit = suit;
-    }
-
-    /**
-     * @return the value
-     */
-    public int getValue() {
-        return value;
-    }
-
-    /**
-     * @param value the value to set
-     */
-    public void setValue(int value) {
-        this.value = value;
-    }
-   
-   
     
 }
