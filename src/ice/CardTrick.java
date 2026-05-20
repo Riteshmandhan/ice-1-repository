@@ -10,7 +10,7 @@ package ice;
  * and then asks the user to pick a card and searches the array of cards
  * for the match to the user's card. To be used as starting code in ICE 1
  * @author dancye
- * @modifier Megha Patel
+ * @modifier Ritesh Mandhan
  */
 public class CardTrick {
     
@@ -21,13 +21,43 @@ public class CardTrick {
         for (int i=0; i<magicHand.length; i++)
         {
             Card c = new Card();
-            //c.setValue(insert call to random number generator here)
-            //c.setSuit(Card.SUITS[insert call to random number between 0-3 here])
+
+            c.setValue((int)(Math.random() * 13) + 1);
+
+            c.setSuit(Card.SUITS[(int)(Math.random() * 4)]);
+
+            magicHand[i] = c;
         }
-        
-        //insert code to ask the user for Card value and suit, create their card
-        // and search magicHand here
-        //Then report the result here
+        java.util.Scanner input = new java.util.Scanner(System.in);
+
+        System.out.println("Enter card value (1-13): ");
+        int value = input.nextInt();
+
+        System.out.println("Enter suit (Hearts, Diamonds, Clubs, Spades): ");
+        String suit = input.next();
+
+        Card userCard = new Card();
+        userCard.setValue(value);
+        userCard.setSuit(suit);
+        boolean found = false;
+
+        for(int i=0; i<magicHand.length; i++)
+        {
+            if(magicHand[i].getValue() == userCard.getValue() &&
+               magicHand[i].getSuit().equalsIgnoreCase(userCard.getSuit()))
+            {
+                found = true;
+            }
+        }
+
+        if(found)
+        {
+            System.out.println("Your card was found!");
+        }
+        else
+        {
+            System.out.println("Your card was NOT found!");
+        }
     }
     
 }
