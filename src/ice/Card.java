@@ -26,8 +26,6 @@ public class CardTrick{
 
             magicHand[i] = c;
         }
-        
-        //insert code to ask the user for Card value and suit, create their card
         java.util.Scanner input = new java.util.Scanner(System.in);
 
         System.out.println("Enter card value (1-13): ");
@@ -39,8 +37,6 @@ public class CardTrick{
         Card userCard = new Card();
         userCard.setValue(value);
         userCard.setSuit(suit);
-
-        // and search magicHand here
         boolean found = false;
 
         for(int i=0; i<magicHand.length; i++)
@@ -51,8 +47,6 @@ public class CardTrick{
                 found = true;
             }
         }
-
-        //Then report the result here
         if(found)
         {
             System.out.println("Your card was found!");
